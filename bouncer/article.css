@@ -22,6 +22,10 @@ html {
   font-size: 100%;
   background: var(--bg);
   -webkit-text-size-adjust: 100%;
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar {
+  display: none;
 }
 body {
   background: var(--bg) radial-gradient(circle, rgba(216, 213, 208, 0.5) 1px, transparent 1px) 0 0 /
