@@ -168,7 +168,7 @@
       .meta { color: #8a8882; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
       /* Hover extras stay hidden until a mouse is over the row */
-      .weeks, .hint, .ticker { display: none; }
+      .weeks, .hint, .site { display: none; }
       .icon { position: relative; width: 20px; height: 20px; }
       .icon .logo { display: block; }
       .cap { position: absolute; top: -13px; left: -3px; width: 26px; overflow: visible; opacity: 0; }
@@ -202,22 +202,31 @@
         .receipt i:nth-child(2) { width: 5px; }
         .receipt i:last-child { height: 2px; background: #15803d; }
 
-        /* Plug Vancouver: a news ticker runs over the date */
-        .has-ticker { position: relative; }
+        /* Plug Vancouver: a little web page builds itself over the date */
+        .has-site { position: relative; }
         .row:hover .date { visibility: hidden; }
-        .row:hover .ticker { display: flex; }
-        .ticker {
+        .row:hover .site { display: grid; }
+        .site {
           position: absolute;
-          top: 0;
+          top: -9px;
           right: 0;
-          width: 170px;
-          overflow: hidden;
-          color: var(--ink);
-          -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-          mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+          width: 64px;
+          height: 40px;
+          padding: 4px;
+          gap: 3px;
+          grid-template: 5px 1fr 7px / repeat(3, 1fr);
+          border-radius: 5px;
+          background: #fff;
+          box-shadow: 0 0 0 1px #dedbd5, 0 3px 10px rgba(0, 0, 0, 0.08);
         }
-        .ticker span { flex: none; animation: ticker 9s linear infinite; }
-        @keyframes ticker { to { transform: translateX(-100%); } }
+        .site i { border-radius: 2px; background: #dedbd5; animation: build 300ms cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+        .site i:nth-child(-n + 2) { grid-column: 1 / -1; }
+        .site i:nth-child(1) { background: var(--ink); }
+        .site i:nth-child(2) { background: #ffd84a; animation-delay: 140ms; }
+        .site i:nth-child(3) { animation-delay: 280ms; }
+        .site i:nth-child(4) { animation-delay: 360ms; }
+        .site i:nth-child(5) { animation-delay: 440ms; }
+        @keyframes build { from { opacity: 0; transform: translateY(5px) scale(0.8); } }
 
         /* Bouncer: tilts his head */
         .head { transition: transform 280ms cubic-bezier(0.22, 0.85, 0.28, 1.25); }
@@ -358,7 +367,7 @@
         <ul>
           <li><a class="row" href="https://www.linkedin.com/feed/update/urn:li:activity:7444462207498645504/" target="_blank" rel="noopener noreferrer"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#e3ebcf" d="M0 0h24v24H0z"/><g class="petals" fill="none" stroke="#12331f" stroke-width="1.15"><circle cx="15.2" cy="13.85" r="3.7"/><circle cx="12" cy="15.7" r="3.7"/><circle cx="8.8" cy="13.85" r="3.7"/><circle cx="8.8" cy="10.15" r="3.7"/><circle cx="12" cy="8.3" r="3.7"/><circle cx="15.2" cy="10.15" r="3.7"/></g></svg><span class="what"><b>Obvious</b> <span class="slash" aria-hidden="true">/</span> <span class="desc">product, design &amp; engineering</span></span><span class="meta">2025–26</span></a></li>
           <li><div class="row"><span class="icon"><img class="logo" src="logos/ubc.jpg" alt="" width="20" height="20" /><span class="receipt"><i></i><i></i><i></i><i></i></span></span><span class="what"><b>UBC Procurement</b> <span class="slash" aria-hidden="true">/</span> <span class="desc">data science &amp; automation</span></span><span class="meta">2024–25</span></div></li>
-          <li><a class="row" href="https://plugvancouver.ca" target="_blank" rel="noopener noreferrer"><img class="logo" src="logos/plug.jpg" alt="" width="20" height="20" /><span class="what"><b>Plug Vancouver</b> <span class="slash" aria-hidden="true">/</span> <span class="desc">full-stack engineer</span></span><span class="meta has-ticker"><span class="date">2024–26</span><span class="ticker" aria-hidden="true"><span>Breaking: Alex built this site &nbsp;·&nbsp; Vancouver news &nbsp;·&nbsp; </span><span>Breaking: Alex built this site &nbsp;·&nbsp; Vancouver news &nbsp;·&nbsp; </span></span></span></a></li>
+          <li><a class="row" href="https://plugvancouver.ca" target="_blank" rel="noopener noreferrer"><img class="logo" src="logos/plug.jpg" alt="" width="20" height="20" /><span class="what"><b>Plug Vancouver</b> <span class="slash" aria-hidden="true">/</span> <span class="desc">full-stack engineer</span></span><span class="meta has-site"><span class="date">2024–26</span><span class="site" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span></a></li>
         </ul>
       </section>
       <section aria-labelledby="projects">
