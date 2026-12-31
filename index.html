@@ -170,6 +170,14 @@
 
       .row b { color: var(--ink); font-weight: 500; transition: color 150ms; }
 
+      .school-row { column-gap: 0; }
+      .school-row .subjects { margin-right: auto; }
+
+      @media (max-width: 31rem) {
+        .school-row { flex-wrap: wrap; row-gap: 0; }
+        .school-row .subjects { order: 1; width: 100%; }
+      }
+
       .account { justify-content: flex-start; flex-wrap: wrap; gap: 0 0.5rem; }
       .account .logo { border-radius: 50%; margin-right: 0; }
       .platforms { white-space: nowrap; }
@@ -217,6 +225,12 @@
         <span class="dim">based in</span> <span class="pill red"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1.75 14 6l2-1v5l3-2v1.5l3 .5-1 3 1 1-4 3v2l-5.333-1.887a2 2 0 0 0-1.334 0L6 19v-2l-4-3 1-1-1-3 3-.5V8l3 2V5l2 1z"/><path d="M12 17v5"/></svg>Vancouver.</span>
       </h1>
 
+      <section aria-labelledby="school">
+        <h2 id="school">School</h2>
+        <ul>
+          <li><div class="row school-row"><span class="what"><b>UBC</b> <img class="logo" src="logos/ubc.jpg" alt="" width="18" height="18" /></span><span class="subjects">CS, physics &amp; earth sciences</span><span class="meta">Graduating Apr 2027</span></div></li>
+        </ul>
+      </section>
       <section aria-labelledby="work">
         <h2 id="work">Work</h2>
         <ul>
@@ -245,12 +259,6 @@
             <b>Alex Combinator <img class="logo" src="logos/ig-alex-combinator.jpg" alt="" width="18" height="18" /></b>
             <span class="platforms"><a href="https://www.instagram.com/alexcombinator/" aria-label="Instagram – Alex Combinator" target="_blank" rel="noopener noreferrer">Instagram</a></span>
           </li>
-        </ul>
-      </section>
-      <section aria-labelledby="school">
-        <h2 id="school">School</h2>
-        <ul>
-          <li><div class="row"><span class="what"><b>UBC</b> <img class="logo" src="logos/ubc.jpg" alt="" width="18" height="18" />computer science, physics and earth sciences</span><span class="meta">Class of 2027</span></div></li>
         </ul>
       </section>
       <section aria-labelledby="elsewhere">
