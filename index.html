@@ -96,7 +96,7 @@
 
       .top img { width: 1.6rem; height: 1.6rem; border-radius: 50%; }
 
-      .logo { width: 20px; height: 20px; border-radius: 5px; object-fit: cover; }
+      .logo { width: 20px; height: 20px; border-radius: 5px; object-fit: cover; overflow: hidden; }
 
       .round { border-radius: 50%; }
 
@@ -165,15 +165,116 @@
       .platforms { white-space: nowrap; }
       .platforms a:hover, .platforms a:focus-visible { color: var(--accent); text-decoration: underline; }
 
-      .meta { flex-shrink: 0; font-variant-numeric: tabular-nums; }
+      .meta { color: #8a8882; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+      /* Hover extras stay hidden until a mouse is over the row */
+      .weeks, .hint { display: none; }
+      .queen { opacity: 0; transform: translateY(10px); }
+      .note { transform: translateY(5px); }
 
       @media (hover: hover) {
         a.row:hover b, button.row:hover b, .resume:hover { color: var(--accent); }
       }
 
+      @media (hover: hover) {
+        .row:hover .hint { display: inline; }
+        [role="status"]:not(:empty) + .hint { display: none !important; }
+      }
+
       @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+        .row { position: relative; }
+
+        /* Bouncer: tilts his head */
         .head { transition: transform 280ms cubic-bezier(0.22, 0.85, 0.28, 1.25); }
         .row:hover .head { transform: rotate(5deg); }
+
+        /* Obvious: the flower turns */
+        .petals { transform-origin: 12px 12px; transition: transform 900ms cubic-bezier(0.3, 1.3, 0.4, 1); }
+        .row:hover .petals { transform: rotate(180deg); }
+
+        /* Deep End: everything else goes quiet (class set in the script) */
+        .top, h1, h2, .row { transition: opacity 250ms; }
+        .focus :is(.top, h1, h2, .row:not(#deep-end)) { opacity: 0.16; }
+        #deep-end.on .meta { color: var(--ink); }
+
+        /* ResumeLM: the resume writes itself */
+        .line { stroke-dasharray: 5; }
+        .row:hover .line { animation: write 450ms both; }
+        .row:hover .line + .line { animation-delay: 300ms; }
+        @keyframes write { from { stroke-dashoffset: 5; } }
+
+        /* TypeGPT: types its description (letters added in the script) */
+        .row:hover .cursor { animation: blink 1s steps(1) infinite; }
+        .typing::after {
+          content: "";
+          display: inline-block;
+          width: 1.5px;
+          height: 1em;
+          margin-left: 1px;
+          background: var(--ink);
+          vertical-align: -2px;
+          animation: blink 1s steps(1) infinite;
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* Content: my photo pops up */
+        .round { transform-origin: 100% 50%; transition: transform 300ms cubic-bezier(0.3, 1.4, 0.4, 1), box-shadow 300ms; }
+        .row:hover .round { position: relative; z-index: 1; transform: scale(3.4); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18); }
+
+        /* GitHub: the last 24 weeks fill in */
+        .row:hover .weeks { display: grid; }
+        .weeks {
+          grid: repeat(2, 9px) / auto-flow 9px;
+          gap: 3px;
+        }
+        .weeks i { border-radius: 2px; background: #e9e7e2; animation: pop 250ms both; }
+        .weeks .l1 { background: #9be9a8; }
+        .weeks .l2 { background: #40c463; }
+        .weeks .l3 { background: #30a14e; }
+        .weeks .l4 { background: #216e39; }
+        .weeks i:nth-child(n + 3) { animation-delay: 28ms; }
+        .weeks i:nth-child(n + 5) { animation-delay: 56ms; }
+        .weeks i:nth-child(n + 7) { animation-delay: 84ms; }
+        .weeks i:nth-child(n + 9) { animation-delay: 112ms; }
+        .weeks i:nth-child(n + 11) { animation-delay: 140ms; }
+        .weeks i:nth-child(n + 13) { animation-delay: 168ms; }
+        .weeks i:nth-child(n + 15) { animation-delay: 196ms; }
+        .weeks i:nth-child(n + 17) { animation-delay: 224ms; }
+        .weeks i:nth-child(n + 19) { animation-delay: 252ms; }
+        .weeks i:nth-child(n + 21) { animation-delay: 280ms; }
+        .weeks i:nth-child(n + 23) { animation-delay: 308ms; }
+        @keyframes pop { from { opacity: 0; transform: scale(0.3); } }
+
+        /* LinkedIn: you have one notification */
+        .linkedin:hover::after {
+          content: "1" / "";
+          position: absolute;
+          top: -1px;
+          left: 13px;
+          width: 14px;
+          border-radius: 7px;
+          background: #d11124;
+          color: #fff;
+          font: 600 9px/14px "Inter", sans-serif;
+          text-align: center;
+          animation: ping 300ms cubic-bezier(0.3, 1.8, 0.5, 1);
+        }
+        @keyframes ping { from { transform: scale(0); } }
+
+        /* Goodreads: turns the page */
+        .page { transition: transform 600ms cubic-bezier(0.4, 0, 0.2, 1); }
+        .row:hover .page { transform: perspective(80px) rotateY(-360deg); }
+
+        /* Chess.com: the pawn becomes a queen */
+        .pawn, .queen { transition: transform 350ms cubic-bezier(0.4, 0, 0.2, 1), opacity 200ms; }
+        .row:hover .pawn { opacity: 0; transform: translateY(-14px); }
+        .row:hover .queen { opacity: 1; transform: none; transition-delay: 220ms; }
+
+        /* Email: the envelope opens */
+        .flap { transform-origin: 12px 7px; transition: transform 300ms; }
+        .note { transition: transform 300ms 100ms; }
+        .row:hover .flap { transform: scaleY(-0.75); }
+        .row:hover .note { transform: none; }
       }
 
       @media (max-width: 43.5rem) {
@@ -220,18 +321,18 @@
       <section aria-labelledby="work">
         <h2 id="work">Work</h2>
         <ul>
-          <li><a class="row" href="https://www.linkedin.com/feed/update/urn:li:activity:7444462207498645504/" target="_blank" rel="noopener noreferrer"><img class="logo" src="logos/obvious.jpg" alt="" width="20" height="20" /><span class="what"><b>Obvious</b> <span class="slash" aria-hidden="true">/</span> <span class="desc">product, design &amp; engineering</span></span><span class="meta">2025 – 2026</span></a></li>
-          <li><div class="row"><img class="logo" src="logos/ubc.jpg" alt="" width="20" height="20" /><span class="what"><b>UBC Procurement</b> <span class="slash" aria-hidden="true">/</span> <span class="desc">data science &amp; automation</span></span><span class="meta">2024 – 2025</span></div></li>
-          <li><a class="row" href="https://plugvancouver.ca" target="_blank" rel="noopener noreferrer"><img class="logo" src="logos/plug.jpg" alt="" width="20" height="20" /><span class="what"><b>Plug Vancouver</b> <span class="slash" aria-hidden="true">/</span> <span class="desc">full-stack engineer</span></span><span class="meta">2024 – 2026</span></a></li>
+          <li><a class="row" href="https://www.linkedin.com/feed/update/urn:li:activity:7444462207498645504/" target="_blank" rel="noopener noreferrer"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#e3ebcf" d="M0 0h24v24H0z"/><g class="petals" fill="none" stroke="#12331f" stroke-width="1.15"><circle cx="15.2" cy="13.85" r="3.7"/><circle cx="12" cy="15.7" r="3.7"/><circle cx="8.8" cy="13.85" r="3.7"/><circle cx="8.8" cy="10.15" r="3.7"/><circle cx="12" cy="8.3" r="3.7"/><circle cx="15.2" cy="10.15" r="3.7"/></g></svg><span class="what"><b>Obvious</b> <span class="slash" aria-hidden="true">/</span> <span class="desc">product, design &amp; engineering</span></span><span class="meta">2025–26</span></a></li>
+          <li><div class="row"><img class="logo" src="logos/ubc.jpg" alt="" width="20" height="20" /><span class="what"><b>UBC Procurement</b> <span class="slash" aria-hidden="true">/</span> <span class="desc">data science &amp; automation</span></span><span class="meta">2024–25</span></div></li>
+          <li><a class="row" href="https://plugvancouver.ca" target="_blank" rel="noopener noreferrer"><img class="logo" src="logos/plug.jpg" alt="" width="20" height="20" /><span class="what"><b>Plug Vancouver</b> <span class="slash" aria-hidden="true">/</span> <span class="desc">full-stack engineer</span></span><span class="meta">2024–26</span></a></li>
         </ul>
       </section>
       <section aria-labelledby="projects">
         <h2 id="projects">Projects</h2>
         <ul>
           <li><a class="row" href="/bouncer"><svg class="mascot" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 96" aria-hidden="true" fill="none" stroke="#201c1a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" ><path fill="#262525" d="M9 79Q8 59 29 52L71 52Q92 58 91 79Q88 90 50 91Q12 90 9 79Z" /><g class="head"><path fill="#e5ac71" d="M18 40Q13 28 20 17Q29 5 50 5Q71 5 80 17Q87 28 82 40Q90 58 71 63Q50 71 29 63Q10 58 18 40Z" /><path fill="#fff1d9" d="M45 7.500Q48 18 39 36Q14 38 21 55Q28 65 50 65.500Q72 65 79 55Q86 38 61 36Q52 18 55 7.500Z" stroke="none" /><path fill="#201c1a" d="M20 20H80Q80 34.500 67 34.500Q56 34.500 53 25H47Q44 34.500 33 34.500Q20 34.500 20 20Z" stroke-width="2.5" /><path fill="none" d="M27.500 24L32 29.500M59 24L63.500 29.500" stroke="#fff" stroke-width="2.6" opacity="0.8" /><path fill="#201c1a" d="M41 39Q42 35 50 35Q58 35 59 39Q56 45.500 50 45.500Q44 45.500 41 39Z" /><path fill="none" d="M46 38.500Q49 37 52 38" stroke="#8d817c" stroke-width="1.8" /><path fill="none" d="M50 45V49M33 54Q43 56 50 49Q57 56 67 54" stroke="#201c1a" stroke-width="3" /><path fill="#fff" d="M34 54L36.500 47.500L40.500 54.500Z" stroke-width="2" /><path fill="#fff" d="M66 54L63.5 47.500L59.5 54.500Z" stroke-width="2" /><path fill="none" d="M45 59.500H55" stroke-width="3" /><path d="M85 37Q86 41 89 41C97 41 97 46.5 89 46.5S81 52 89 52S97 58 87 58Q84 58 81 61" stroke-width="5.45" /><path d="M85 37Q86 41 89 41C97 41 97 46.5 89 46.5S81 52 89 52S97 58 87 58Q84 58 81 61" stroke="#f1f4f8" stroke-width="2.45" /><g transform="rotate(-24 79 62)"><rect x="71" y="58" width="15" height="8.5" rx="4.25" stroke-width="2.7" fill="#48464b" /><path d="M75 60.8h3" stroke="#aeadb4" stroke-width="1.6" /><path d="M82 59v6" stroke-width="2" /></g><circle cx="84" cy="35.5" r="4.9" fill="#47444a" stroke-width="3" /><circle cx="83" cy="34.5" r="1.2" stroke="none" fill="#f4f5fa" /><path fill="#bd794a" d="M30 12Q18 2 10 12Q2 20 12 32Q17 36 20 27Z" /><path fill="#bd794a" d="M70 12Q82 2 90 12Q98 20 88 32Q83 36 80 27Z" /></g><path fill="none" d="M12 70L23 74M88 70L77 74" stroke="#555" stroke-width="3" /><path fill="#e5ac71" d="M19 74Q24 69 36 73L64 81Q65 92 53 92L24 88Q15 86 19 74Z" /><path fill="#e5ac71" d="M81 74Q78 69 66 73L39 80Q33 83 37 90Q40 94 52 92L76 88Q85 86 81 74Z" /><path fill="none" d="M44 85L45 91M51 84L52 90" stroke-width="2.5" /></svg><span class="what"><b>Bouncer</b> <span class="slash" aria-hidden="true">/</span> <span class="desc">security for AI agents</span></span><span class="meta">2026</span></a></li>
-          <li><a class="row" href="https://github.com/olyaiy/deep-end" target="_blank" rel="noopener noreferrer"><img class="logo" src="logos/deep-end.png" alt="" width="20" height="20" /><span class="what"><b>Deep End</b> <span class="slash" aria-hidden="true">/</span> <span class="desc">Mac focus timer</span></span><span class="meta">2026</span></a></li>
-          <li><a class="row" href="https://github.com/olyaiy/resume-lm" target="_blank" rel="noopener noreferrer"><img class="logo" src="logos/resumelm.svg" alt="" width="20" height="20" /><span class="what"><b>ResumeLM</b> <span class="slash" aria-hidden="true">/</span> <span class="desc">AI resume builder</span></span><span class="meta">2024</span></a></li>
-          <li><a class="row" href="https://github.com/olyaiy/TypeGPT" target="_blank" rel="noopener noreferrer"><img class="logo" src="logos/typegpt.svg" alt="" width="20" height="20" /><span class="what"><b>TypeGPT</b> <span class="slash" aria-hidden="true">/</span> <span class="desc">AI in any text field</span></span><span class="meta">2024</span></a></li>
+          <li><a class="row" id="deep-end" href="https://github.com/olyaiy/deep-end" target="_blank" rel="noopener noreferrer"><img class="logo" src="logos/deep-end.png" alt="" width="20" height="20" /><span class="what"><b>Deep End</b> <span class="slash" aria-hidden="true">/</span> <span class="desc">Mac focus timer</span></span><span class="meta">2026</span></a></li>
+          <li><a class="row" href="https://github.com/olyaiy/resume-lm" target="_blank" rel="noopener noreferrer"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#6d4aff" d="M0 0h24v24H0z"/><path fill="#fff" d="M8 5.5h5.5l3 3v10H8z"/><g stroke="#6d4aff" stroke-width="1.4"><path class="line" d="M10 11.5h4.5"/><path class="line" d="M10 14.5h4.5"/></g></svg><span class="what"><b>ResumeLM</b> <span class="slash" aria-hidden="true">/</span> <span class="desc">AI resume builder</span></span><span class="meta">2024</span></a></li>
+          <li><a class="row" id="typegpt" href="https://github.com/olyaiy/TypeGPT" target="_blank" rel="noopener noreferrer"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#0a0a0a" d="M0 0h24v24H0z"/><path class="cursor" d="M9 6.5h6M9 17.5h6M12 6.5v11" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><span class="what"><b>TypeGPT</b> <span class="slash" aria-hidden="true">/</span> <span class="desc">AI in any text field</span></span><span class="meta">2024</span></a></li>
         </ul>
       </section>
       <section id="videos" aria-labelledby="content">
@@ -247,14 +348,15 @@
           </li>
         </ul>
       </section>
+      <!-- .weeks: my real GitHub activity, one square per week for the 24 weeks up to 30 Dec 2026 -->
       <section aria-labelledby="elsewhere">
         <h2 id="elsewhere">Elsewhere</h2>
         <ul>
-          <li><a class="row" href="https://github.com/olyaiy" target="_blank" rel="noopener noreferrer"><img class="logo" src="logos/github.svg" alt="" width="20" height="20" /><span class="what"><b>GitHub</b> <span class="slash" aria-hidden="true">/</span> <span class="desc">@olyaiy</span></span></a></li>
-          <li><a class="row" href="https://www.linkedin.com/in/olyaiy/" target="_blank" rel="noopener noreferrer"><img class="logo" src="logos/linkedin.svg" alt="" width="20" height="20" /><span class="what"><b>LinkedIn</b> <span class="slash" aria-hidden="true">/</span> <span class="desc">in/olyaiy</span></span></a></li>
-          <li><a class="row" href="https://www.goodreads.com/user/show/138266118-alex" target="_blank" rel="noopener noreferrer"><img class="logo" src="logos/goodreads.svg" alt="" width="20" height="20" /><span class="what"><b>Goodreads</b> <span class="slash" aria-hidden="true">/</span> <span class="desc">what I’m reading</span></span></a></li>
-          <li><a class="row" href="https://www.chess.com/member/alex_thebestforevr" target="_blank" rel="noopener noreferrer"><img class="logo" src="logos/chess.svg" alt="" width="20" height="20" /><span class="what"><b>Chess.com</b> <span class="slash" aria-hidden="true">/</span> <span class="desc">1510 peak blitz</span></span></a></li>
-          <li><button class="row" type="button" data-copy="hi@alexo.ca" title="Copy my email"><img class="logo" src="logos/email.svg" alt="" width="20" height="20" /><span class="what"><b>Email</b> <span class="slash" aria-hidden="true">/</span> <span class="desc">hi@alexo.ca</span></span><span class="meta"><span role="status"></span></span></button></li>
+          <li><a class="row" href="https://github.com/olyaiy" target="_blank" rel="noopener noreferrer"><img class="logo" src="logos/github.svg" alt="" width="20" height="20" /><span class="what"><b>GitHub</b> <span class="slash" aria-hidden="true">/</span> <span class="desc">@olyaiy</span></span><span class="meta weeks" aria-hidden="true"><i></i><i></i><i class="l3"></i><i class="l2"></i><i class="l1"></i><i class="l1"></i><i class="l3"></i><i class="l1"></i><i class="l2"></i><i></i><i class="l1"></i><i></i><i class="l2"></i><i class="l2"></i><i class="l1"></i><i class="l3"></i><i class="l3"></i><i class="l2"></i><i class="l1"></i><i class="l4"></i><i class="l4"></i><i class="l3"></i><i class="l2"></i><i class="l4"></i></span></a></li>
+          <li><a class="row linkedin" href="https://www.linkedin.com/in/olyaiy/" target="_blank" rel="noopener noreferrer"><img class="logo" src="logos/linkedin.svg" alt="" width="20" height="20" /><span class="what"><b>LinkedIn</b> <span class="slash" aria-hidden="true">/</span> <span class="desc">in/olyaiy</span></span></a></li>
+          <li><a class="row" href="https://www.goodreads.com/user/show/138266118-alex" target="_blank" rel="noopener noreferrer"><img class="logo page" src="logos/goodreads.svg" alt="" width="20" height="20" /><span class="what"><b>Goodreads</b> <span class="slash" aria-hidden="true">/</span> <span class="desc">what I’m reading</span></span></a></li>
+          <li><a class="row" href="https://www.chess.com/member/alex_thebestforevr" target="_blank" rel="noopener noreferrer"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#5d9948" d="M0 0h24v24H0z"/><g fill="#fff" transform="translate(3.6 3.6) scale(.7)"><path class="pawn" d="M12 0a3.85 3.85 0 0 0-3.875 3.846A3.84 3.84 0 0 0 9.73 6.969l-2.79 1.85c0 .622.144 1.114.434 1.649H9.83c-.014.245-.014.549-.014.925 0 .025.003.048.006.071-.064 1.353-.507 3.472-3.62 5.842-.816.625-1.423 1.495-1.806 2.533a.33.33 0 0 0-.045.084 8.124 8.124 0 0 0-.39 2.516c0 .1.216 1.561 8.038 1.561s8.038-1.46 8.038-1.561c0-2.227-.824-4.048-2.24-5.133-4.034-3.08-3.586-5.74-3.644-6.838h2.458c.29-.535.434-1.027.434-1.649l-2.79-1.836a3.86 3.86 0 0 0 1.604-3.123A3.873 3.873 0 0 0 13.445.275c-.004-.002-.01.004-.015.004A3.76 3.76 0 0 0 12 0Z"/><g class="queen"><path d="M4 21h16v2.5H4zM5.5 19.5 3 7l5 5.5L12 4l4 8.5L21 7l-2.5 12.5z"/><circle cx="3" cy="5.5" r="1.7"/><circle cx="12" cy="2.5" r="1.9"/><circle cx="21" cy="5.5" r="1.7"/></g></g></svg><span class="what"><b>Chess.com</b> <span class="slash" aria-hidden="true">/</span> <span class="desc">1510 peak blitz</span></span></a></li>
+          <li><button class="row" type="button" data-copy="hi@alexo.ca" title="Copy my email"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#526679" d="M0 0h24v24H0z"/><path class="note" fill="#fff" stroke="#526679" d="M6 4.5h12v9H6z"/><path fill="#fff" d="M3.5 8v10h17V8L12 14z"/><path class="flap" fill="#fff" stroke="#526679" stroke-width="1.2" d="M3.5 7h17L12 13.5z"/></svg><span class="what"><b>Email</b> <span class="slash" aria-hidden="true">/</span> <span class="desc">hi@alexo.ca</span></span><span class="meta"><span role="status"></span><span class="hint" aria-hidden="true">Click to copy</span></span></button></li>
         </ul>
       </section>
     </main>
@@ -271,6 +373,62 @@
         } catch {
           location.href = "mailto:" + email.dataset.copy;
         }
+      });
+
+      /* Hovers that need more than CSS */
+      const canHover = matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)");
+      function onHover(id, start) {
+        const row = document.getElementById(id);
+        let stop;
+        row.addEventListener("pointerenter", (event) => {
+          if (event.pointerType !== "touch" && canHover.matches) stop = start(row);
+        });
+        row.addEventListener("pointerleave", () => {
+          stop?.();
+          stop = null;
+        });
+      }
+
+      onHover("deep-end", (row) => {
+        const slot = row.querySelector(".meta");
+        const date = slot.textContent;
+        let seconds = 25 * 60;
+        let tick;
+        const show = () => {
+          slot.textContent = Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
+          seconds--;
+        };
+        // Short wait so the page doesn't flash when the mouse is only passing by
+        const wait = setTimeout(() => {
+          document.body.classList.add("focus");
+          row.classList.add("on");
+          show();
+          tick = setInterval(show, 1000);
+        }, 120);
+        return () => {
+          clearTimeout(wait);
+          clearInterval(tick);
+          document.body.classList.remove("focus");
+          row.classList.remove("on");
+          slot.textContent = date;
+        };
+      });
+
+      onHover("typegpt", (row) => {
+        const text = row.querySelector(".desc");
+        const full = text.textContent;
+        let length = 0;
+        text.textContent = "";
+        text.classList.add("typing");
+        const tick = setInterval(() => {
+          text.textContent = full.slice(0, ++length);
+          if (length >= full.length) clearInterval(tick);
+        }, 38);
+        return () => {
+          clearInterval(tick);
+          text.textContent = full;
+          text.classList.remove("typing");
+        };
       });
     </script>
   </body>
